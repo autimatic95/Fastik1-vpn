@@ -47,4 +47,8 @@ object Dimens {
     val IpCardWidth = (BottomBarWidth - IpPingGap) * 0.56f
     val PingBadgeWidth = BottomBarWidth - IpPingGap - IpCardWidth
     val ActionIconSize = 20.dp
+
+    val ErrorMessageHeight = 40.dp
+
+    val StatusDetailsHeight = 72.dp
 }

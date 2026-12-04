@@ -16,8 +16,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.torbastaev.fastikvpn.core.constants.Dimens
 import com.torbastaev.fastikvpn.core.model.ConnectionState
 import com.torbastaev.fastikvpn.ui.screens.home.components.ConnectionStatusText
+import com.torbastaev.fastikvpn.ui.screens.home.components.ErrorMessage
 import com.torbastaev.fastikvpn.ui.screens.home.components.IpInfoRow
 import com.torbastaev.fastikvpn.ui.screens.home.components.VpnConnectButton
+import com.torbastaev.fastikvpn.ui.screens.home.components.StatusDetails
 
 @Composable
         fun HomeScreen(
@@ -69,6 +71,11 @@ import com.torbastaev.fastikvpn.ui.screens.home.components.VpnConnectButton
 
                     ConnectionStatusText(
                         connectionState = state.connectionState
+                    )
+                    StatusDetails(
+                        error = state.error,
+                        session = state.session,
+                        isConnected = state.connectionState == ConnectionState.CONNECTED
                     )
                 }
                 IpInfoRow(

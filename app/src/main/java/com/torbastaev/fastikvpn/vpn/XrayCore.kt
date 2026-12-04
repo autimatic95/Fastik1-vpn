@@ -7,8 +7,10 @@ import libv2ray.CoreCallbackHandler
 import libv2ray.CoreController
 import libv2ray.Libv2ray
 import javax.inject.Inject
+import javax.inject.Singleton
 
 // Обёртка над ядром Xray. Все обращения к библиотеке libv2ray собраны в этом классе.
+@Singleton
 class XrayCore @Inject constructor(
     // Контекст всего приложения, нужен для пути к папке с файлами
     @ApplicationContext private val context: Context
@@ -17,36 +19,36 @@ class XrayCore @Inject constructor(
     // Контроллер запущенного ядра.
     private var controller: CoreController? = null
 
-    // Ядро умеет сообщать нам о своих событиях. Для этого мы даём ему объект с тремя методами.
+    // Объект, через который ядро сообщает нам о своих событиях.
     private val callbackHandler = object : CoreCallbackHandler {
 
-        // Ядро запустилось
+
         override fun startup(): Long {
             Log.i(TAG, "Ядро Xray: запущено")
             return 0
         }
 
-        // Ядро остановилось
+
         override fun shutdown(): Long {
             Log.i(TAG, "Ядро Xray: остановлено")
             return 0
         }
 
-        // Ядро прислало сообщение о состоянии.
+
         override fun onEmitStatus(code: Long, message: String?): Long {
             Log.i(TAG, "Ядро Xray: $message")
             return 0
         }
     }
     // Запускает ядро.
-    // configJson - настройки в формате JSON (их собирает XrayConfigBuilder),
+
     // @Synchronized: пока один поток выполняет этот метод, остальные ждут.
     @Synchronized
     fun start(configJson: String, tunFd: Int) {
         if (controller != null) return
-        // Готовим окружение ядра: папка для файлов и ключ шифрования XUDP (пока не нужен).
+
         Libv2ray.initCoreEnv(context.filesDir.absolutePath, "")
-        // Создаём контроллер и передаём ему наш обработчик событий
+
         val newController = Libv2ray.newCoreController(callbackHandler)
         newController.startLoop(configJson, tunFd)
         controller = newController
@@ -55,13 +57,22 @@ class XrayCore @Inject constructor(
     @Synchronized
     fun stop() {
         val current = controller ?: return
-        // Сначала забываем контроллер, чтобы повторная остановка не сработала дважды
+
         controller = null
         try {
             current.stopLoop()
         } catch (e: Exception) {
             Log.w(TAG, "Ошибка при остановке ядра: ${e.javaClass.simpleName}")
         }
+    }
+    fun measureDelay(url: String): Long {
+        val current = synchronized(this) { controller }
+            ?: throw IllegalStateException("Ядро не запущено")
+        return current.measureDelay(url)
+    }
+    fun queryTraffic(): String {
+        val current = synchronized(this) { controller } ?: return ""
+        return current.queryAllOutboundTrafficStats()
     }
     private companion object {
         const val TAG = "FastikVPN"
