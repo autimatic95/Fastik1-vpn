@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.FastikVPN" parent="android:Theme.Material.NoActionBar" />
+    <style name="Theme.FastikVPN" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#00A550</item>
+    </style>
     <style name="Theme.FastikVPN.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splash_background</item>
         <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>

@@ -13,9 +13,10 @@ import androidx.core.view.WindowCompat
 import com.torbastaev.fastikvpn.core.model.ThemeMode
 
 private val DarkColorScheme = darkColorScheme(
-    primary = CircleGradientStart,
+    primary = BrandGreen,
     onPrimary = TextWhite,
-    secondary = CircleSecond,
+    secondary = BgButton,
+    tertiary = BrandGreen,
     background = BgMainDark,
     onBackground = TextWhite,
     surface = BgMenuDark,
@@ -27,9 +28,10 @@ private val DarkColorScheme = darkColorScheme(
 
 /** То же самое для светлой темы. */
 private val LightColorScheme = lightColorScheme(
-    primary = BgButton,
+    primary = BrandGreen,
     onPrimary = TextWhite,
-    secondary = CircleSecond,
+    secondary = BgButton,
+    tertiary = BrandGreen,
     background = BgMainLight,
     onBackground = TextBlack,
     surface = BgMenuLight,
